@@ -1,0 +1,11 @@
+#align(
+  center,
+  text(weight: "bold", [Future Work]),
+)
+Having successfully completed the core optimization of the CMOS class AB transimpedance line driver, several avenues for advanced exploration remain.
+
+First, the impact of the Monticelli cell's floating current mirror (FCM) device sizing on dynamic performance warrants further investigation. In this design, the FCM devices (`Mpfcm` and `Mnfcm`) were strictly matched in transconductance ($g_m$) to ensure symmetrical AC signal handoff. An interesting future exploration would be to intentionally mismatch or non-linearly scale these devices. Intuitively, while this would likely degrade the total harmonic distortion (THD) by introducing asymmetric crossover behavior, it could potentially yield speed advantages by heavily favoring the dominant parasitic path (e.g., the massive PMOS output gate capacitance). Exploring this trade-off boundary could reveal alternative biasing schemes for applications where speed is prioritized over strict linearity.
+
+Second, the current topology utilizes two independent, single-ended amplifiers to create a pseudo-differential output. An open question is how much the system's power-delay product and area efficiency would improve if transitioned to a true fully-differential amplifier architecture. While this would necessitate the design of a complex Common-Mode Feedback (CMFB) loop to stabilize the output common-mode voltage, the inherent rejection of common-mode noise and the suppression of even-order harmonics could drastically improve the THD margin, potentially allowing the tail current to be pushed even lower.
+
+Finally, to fully understand the Gigabit Ethernet PHY transceiver chain, future work should expand into the adjacent mixed-signal blocks. Because this line driver requires a high-speed, precise analog current to function, designing the preceding Gigabit current-steering Digital-to-Analog Converter (DAC) is a logical next step. Furthermore, synthesizing the strict timing requirements for these multi-gigahertz transitions would require exploring Phase-Locked Loops (PLLs) to generate the low-jitter clocking infrastructure. Transitioning from standalone amplifier design to integrated transceiver subsystem design would provide a much deeper understanding of large-scale analog IC development.
